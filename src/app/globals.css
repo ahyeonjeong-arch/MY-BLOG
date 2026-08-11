@@ -1,0 +1,54 @@
+@import "tailwindcss";
+@import "pretendard/dist/web/static/pretendard.css";
+
+:root {
+  --background: #faf6ee;
+  --foreground: #141414;
+
+  --color-orange: #f4733a;
+  --color-ink: #141414;
+  --color-cream: #faf6ee;
+  --color-beige: #f3ece1;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-orange: var(--color-orange);
+  --color-ink: var(--color-ink);
+  --color-cream: var(--color-cream);
+  --color-beige: var(--color-beige);
+  --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui,
+    Roboto, sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* horizontal carousels: keep the scroll interaction, hide the scrollbar */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* infinite ticker for the lounge marquee: track is duplicated content,
+   -50% always equals exactly one copy's width so the loop has no seam */
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee-left 32s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
